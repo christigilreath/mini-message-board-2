@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%=title%></title>
+  </head>
+  <body>
+    <h1><%=title %></h1>
+    <a href="/new">Add Message</a>
+    <% if (messages.length > 0) {%>
+    <ul>
+      <% messages.forEach(message => {%>
+      <li id="<%=message.id%>">
+        <h2>User: <%=message.username%></h2>
+        <p>Message: <%=message.text%></p>
+        <a href="/message/<%=message.id%>">Open</a>
+      </li>
+      <% }) %>
+    </ul>
+    <%} else { %>
+    <p>No items to display.</p>
+    <%}%>
+  </body>
+</html>
